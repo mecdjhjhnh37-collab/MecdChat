@@ -272,12 +272,14 @@ gap:9px;
 background:rgba(5,8,7,.97);
 border-top:1px solid rgba(255,255,255,.08);
 z-index:20;
+align-items:flex-end;
 }
 
 #messageInput{
 flex:1;
 min-width:0;
-padding:14px 16px;
+max-height:120px;
+padding:12px 16px;
 border-radius:17px;
 border:1px solid rgba(255,255,255,.09);
 outline:none;
@@ -285,7 +287,10 @@ background:#111916;
 color:white;
 font-family:inherit;
 font-size:15px;
+line-height:1.4;
 direction:rtl;
+resize:none;
+overflow-y:auto;
 }
 
 #messageInput:focus{
@@ -1087,7 +1092,7 @@ color:#fff;
 
 <div class="input-area">
 <button id="attachButton" type="button">＋</button>
-<input id="messageInput" type="text" placeholder="اكتب رسالة..." autocomplete="off" maxlength="2000">
+<textarea id="messageInput" rows="1" placeholder="اكتب رسالة..." autocomplete="off" maxlength="2000"></textarea>
 <button id="voiceButton" type="button" title="اضغط باستمرار للتسجيل وارفع للإرسال">🎤</button>
 <button id="sendButton" type="button">➤</button>
 </div>
@@ -1213,6 +1218,12 @@ function showToast(msg, ms = 2800){
   el.classList.add("show");
   if(toastTimer) clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove("show"), ms);
+}
+
+function autoResizeInput(){
+  if(!messageInput) return;
+  messageInput.style.height = "auto";
+  messageInput.style.height = Math.min(messageInput.scrollHeight, 120) + "px";
 }
 
 function escapeHtml(value){
@@ -1363,7 +1374,6 @@ function renderFriendStatus(data){
   }
   friendStatus.classList.remove("typing");
   const lastSeenMillis = data.lastSeen?.toMillis?.() || 0;
-  // إذا كان online=true ولم يصل serverTimestamp بعد، لا نظهره غير متصل فوراً
   const isRecent = lastSeenMillis === 0 || (Date.now() - lastSeenMillis < 35000);
   const isOnline = data.online === true && isRecent;
   if(isOnline){
@@ -1739,6 +1749,7 @@ function showMessageMenu(data){
       closeMessageMenu();
       editingMessageId = data.id;
       messageInput.value = data.text || "";
+      autoResizeInput();
       sendButton.textContent = "✓";
       cancelReply();
       messageInput.focus();
@@ -1884,6 +1895,7 @@ async function sendMessage(){
       await updateChatSummary(text);
     }
     messageInput.value = "";
+    autoResizeInput();
     cancelReply();
     scrollToBottom(true);
   }catch(error){
@@ -1896,13 +1908,14 @@ async function sendMessage(){
 
 sendButton.addEventListener("click", sendMessage);
 messageInput.addEventListener("keydown", event => {
-  if(event.key === "Enter"){
+  if(event.key === "Enter" && !event.shiftKey){
     event.preventDefault();
     sendMessage();
   }
 });
 
 messageInput.addEventListener("input", () => {
+  autoResizeInput();
   const hasText = messageInput.value.trim().length > 0;
   setTypingState(hasText);
   if(typingTimeout) clearTimeout(typingTimeout);
@@ -2048,7 +2061,6 @@ function runChatSearch(){
   const term = ($("searchInput")?.value || "").trim().toLowerCase();
   clearSearchHighlights();
   if(!term) return;
-  // البحث في نص الرسالة الأساسي فقط (تجاهل نص الرد والوقت)
   const allMsgs = Array.from(document.querySelectorAll(".message"));
   searchMatches = allMsgs.filter(el => {
     const textEl = el.querySelector(".message-text");
@@ -2730,7 +2742,7 @@ $("muteCallNormal")?.addEventListener("click", () => {
 });
 
 /* =========================
-   Voice Recording (Fixed Pointer/Click Race)
+   Voice Recording
 ========================= */
 const vBtn = $("voiceButton");
 const rBox = $("recordBox");
@@ -2910,6 +2922,8 @@ onAuthStateChanged(auth, async user => {
     if(unsubscribeMessages) unsubscribeMessages();
     if(unsubscribeFriendStatus) unsubscribeFriendStatus();
     stopIncomingWatch?.();
+    stopCallWatch?.();
+    stopCandidatesWatch?.();
     stopPresence();
     showError("يجب تسجيل الدخول أولاً إلى Mecd Chat.");
     return;
