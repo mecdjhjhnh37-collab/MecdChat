@@ -220,10 +220,10 @@ display:block;
 .messages{
 flex:1;
 overflow-y:auto;
-padding:14px 12px 110px;
+padding:14px 12px 126px;
 display:flex;
 flex-direction:column;
-gap:5px;
+gap:6px;
 background:#0b141a;
 background-image:radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px);
 background-size:20px 20px;
@@ -241,6 +241,28 @@ box-shadow:0 1px 2px rgba(0,0,0,.25);
 flex-shrink:0;
 }
 
+.system-call-msg{
+align-self:center;
+margin:6px 0;
+padding:7px 14px;
+border-radius:12px;
+background:#182229;
+border:1px solid rgba(255,255,255,.07);
+color:#aebac1;
+font-size:12px;
+display:inline-flex;
+align-items:center;
+gap:8px;
+box-shadow:0 1px 2px rgba(0,0,0,.25);
+flex-shrink:0;
+user-select:none;
+}
+
+.system-call-time{
+font-size:10px;
+color:#8696a0;
+}
+
 .empty{
 margin:auto;
 text-align:center;
@@ -256,7 +278,7 @@ border:1px solid rgba(255,255,255,.06);
 .message{
 position:relative;
 max-width:80%;
-padding:8px 11px 7px;
+padding:8px 11px 8px;
 border-radius:12px;
 font-size:15px;
 line-height:1.45;
@@ -270,7 +292,7 @@ box-shadow:0 1px 1px rgba(0,0,0,.22);
 }
 
 .message.has-reactions{
-margin-bottom:18px;
+margin-bottom:20px;
 }
 
 .message-text{
@@ -300,7 +322,7 @@ display:flex;
 align-items:center;
 justify-content:flex-end;
 gap:4px;
-margin-top:4px;
+margin-top:5px;
 clear:both;
 }
 
@@ -450,6 +472,9 @@ font-size:21px;
 cursor:pointer;
 flex-shrink:0;
 touch-action:none;
+user-select:none;
+-webkit-user-select:none;
+-webkit-touch-callout:none;
 display:flex;
 align-items:center;
 justify-content:center;
@@ -457,9 +482,9 @@ transition:transform .15s ease, background .15s ease, box-shadow .15s ease;
 }
 
 #actionButton.recording{
-transform:scale(1.16);
+transform:scale(1.18);
 background:#00e889;
-box-shadow:0 0 0 10px rgba(0,232,137,.18);
+box-shadow:0 0 0 10px rgba(0,232,137,.2);
 }
 
 #actionButton:active{
@@ -639,7 +664,7 @@ background:#000;
 }
 
 .media-message{
-padding:6px;
+padding:6px 6px 8px;
 }
 
 .reply-box{
@@ -677,8 +702,9 @@ flex-wrap:wrap;
 background:#202c33;
 border-radius:14px;
 padding:1px 6px;
-border:1px solid rgba(255,255,255,.1);
-box-shadow:0 3px 8px rgba(0,0,0,.35);
+border:1px solid rgba(255,255,255,.14);
+box-shadow:0 3px 8px rgba(0,0,0,.45);
+z-index:4;
 }
 
 .reaction-btn{
@@ -739,10 +765,10 @@ cursor:pointer;
 .message.voice-message{
 width:min(330px,84%);
 max-width:84%;
-min-height:64px;
-padding:8px 10px 7px;
+min-height:66px;
+padding:8px 10px 8px;
 display:block;
-overflow:hidden;
+overflow:visible;
 }
 
 .voice-player{
@@ -893,18 +919,19 @@ text-align:center;
 opacity:1;
 }
 
+/* === تصميم الاتصالات بأسلوب واتساب === */
 .incoming-call{
 position:fixed;
-top:76px;
+top:14px;
 left:50%;
 transform:translateX(-50%);
-width:min(620px,calc(100% - 24px));
-z-index:300;
-background:#202c33;
-border:1px solid rgba(255,255,255,.1);
+width:min(620px,calc(100% - 20px));
+z-index:600;
+background:#182229;
+border:1px solid rgba(0,168,132,.25);
 border-radius:20px;
 padding:12px 14px;
-box-shadow:0 15px 45px rgba(0,0,0,.55);
+box-shadow:0 16px 45px rgba(0,0,0,.65);
 display:flex;
 align-items:center;
 justify-content:space-between;
@@ -928,13 +955,13 @@ white-space:nowrap;
 
 .incoming-type{
 font-size:12px;
-color:#8696a0;
+color:#00a884;
 margin-top:3px;
 }
 
 .incoming-actions{
 display:flex;
-gap:8px;
+gap:10px;
 flex-shrink:0;
 }
 
@@ -960,13 +987,13 @@ color:#fff;
 .call-screen{
 position:fixed;
 inset:0;
-background:radial-gradient(circle at 50% 25%, #0d3b32 0%, #0b141a 65%);
+background:radial-gradient(circle at 50% 24%, #0b362d 0%, #0b141a 68%);
 z-index:500;
 display:none;
 flex-direction:column;
 align-items:center;
 justify-content:space-between;
-padding:56px 24px 36px;
+padding:58px 24px 38px;
 }
 
 .call-screen.show{
@@ -989,9 +1016,19 @@ align-items:center;
 text-align:center;
 }
 
+.call-badge{
+font-size:11px;
+color:#00e889;
+background:rgba(0,168,132,.14);
+border:1px solid rgba(0,168,132,.28);
+padding:4px 12px;
+border-radius:999px;
+margin-bottom:18px;
+}
+
 .call-avatar{
-width:124px;
-height:124px;
+width:128px;
+height:128px;
 border-radius:50%;
 background:#202c33;
 display:flex;
@@ -999,7 +1036,7 @@ align-items:center;
 justify-content:center;
 overflow:hidden;
 font-size:48px;
-border:3px solid rgba(0,168,132,.4);
+border:3px solid rgba(0,168,132,.45);
 animation:ringPulse 1.8s infinite;
 }
 
@@ -1016,7 +1053,7 @@ object-fit:cover;
 }
 
 .call-name{
-font-size:22px;
+font-size:23px;
 font-weight:bold;
 margin-top:16px;
 }
@@ -1028,9 +1065,9 @@ margin-top:6px;
 }
 
 .call-timer{
-font-size:14px;
+font-size:15px;
 color:#00e889;
-margin-top:6px;
+margin-top:8px;
 direction:ltr;
 font-variant-numeric:tabular-nums;
 }
@@ -1039,7 +1076,7 @@ font-variant-numeric:tabular-nums;
 .video-stage-controls{
 display:flex;
 gap:16px;
-background:rgba(32,44,51,.9);
+background:rgba(24,34,41,.92);
 backdrop-filter:blur(12px);
 padding:12px 18px;
 border-radius:36px;
@@ -1048,19 +1085,26 @@ border:1px solid rgba(255,255,255,.08);
 
 .call-controls button,
 .video-stage-controls button{
-width:52px;
-height:52px;
+width:54px;
+height:54px;
 border:0;
 border-radius:50%;
-background:rgba(255,255,255,.08);
+background:rgba(255,255,255,.09);
 color:#fff;
 font-size:20px;
 cursor:pointer;
 }
 
+.call-controls button.active-toggle,
+.video-stage-controls button.active-toggle{
+background:#e9edef;
+color:#0b141a;
+}
+
 .call-controls .end,
 .video-stage-controls #endCall{
 background:#ea0038;
+color:#fff;
 }
 
 .video-stage{
@@ -1222,12 +1266,12 @@ color:#e9edef;
 <div class="recording-left">
 <span class="rec-dot"></span>
 <span id="recordTime">00:00</span>
-<span class="slide-hint">اسحب للإلغاء</span>
+<span class="slide-hint">جارٍ التسجيل... ارفع إصبعك للإرسال</span>
 </div>
 <button id="cancelRecord" type="button">إلغاء</button>
 </div>
 </div>
-<button id="actionButton" type="button" data-mode="voice" title="اضغط باستمرار للتسجيل وارفع للإرسال">🎤</button>
+<button id="actionButton" type="button" data-mode="voice" title="اضغط باستمرار للتسجيل">🎤</button>
 </div>
 </main>
 
@@ -1240,12 +1284,12 @@ color:#e9edef;
 <div id="incomingAvatar" class="avatar">👤</div>
 <div>
 <div id="incomingName" class="incoming-name">مكالمة</div>
-<div id="incomingType" class="incoming-type">مكالمة صوتية</div>
+<div id="incomingType" class="incoming-type">مكالمة صوتية واردة</div>
 </div>
 </div>
 <div class="incoming-actions">
-<button id="acceptIncoming" class="incoming-accept" type="button">✓</button>
-<button id="rejectIncoming" class="incoming-reject" type="button">✕</button>
+<button id="acceptIncoming" class="incoming-accept" type="button" title="قبول">✓</button>
+<button id="rejectIncoming" class="incoming-reject" type="button" title="رفض">✕</button>
 </div>
 </div>
 
@@ -1254,22 +1298,24 @@ color:#e9edef;
 <video id="remoteVideo" autoplay playsinline></video>
 <video id="localVideo" autoplay muted playsinline></video>
 <div class="video-stage-controls">
-<button id="muteCall" type="button">🎤</button>
-<button id="switchVideo" type="button">📹</button>
-<button id="endCall" type="button">✕</button>
+<button id="muteCall" type="button" title="كتم الصوت">🎤</button>
+<button id="switchVideo" type="button" title="تحويل إلى فيديو">📹</button>
+<button id="endCall" type="button" title="إنهاء المكالمة">✕</button>
 </div>
 </div>
 
 <div id="normalCallContent">
 <div class="call-header-info">
+<div class="call-badge">مكالمة Mecd المشفرة</div>
 <div id="callAvatar" class="call-avatar">👤</div>
 <div id="callName" class="call-name">مكالمة</div>
 <div id="callState" class="call-state">جاري الاتصال...</div>
 <div id="callTimer" class="call-timer">00:00</div>
 </div>
 <div class="call-controls">
-<button id="muteCallNormal" type="button">🎤</button>
-<button id="endCallNormal" type="button" class="end">✕</button>
+<button id="muteCallNormal" type="button" title="كتم الصوت">🎤</button>
+<button id="upgradeToVideoNormal" type="button" title="فيديو">📹</button>
+<button id="endCallNormal" type="button" class="end" title="إنهاء المكالمة">✕</button>
 </div>
 </div>
 <audio id="remoteAudioCall" autoplay></audio>
@@ -1347,6 +1393,12 @@ let searchIndex = -1;
 let toastTimer = null;
 let latestPinnedMessage = null;
 
+function isSystemCallMessage(data){
+  return data?.isSystemCall === true ||
+    (typeof data?.id === "string" && data.id.startsWith("call_")) ||
+    Boolean(data?.callStatus);
+}
+
 function showToast(msg, ms = 2800){
   const el = $("toast");
   if(!el) return;
@@ -1359,8 +1411,8 @@ function showToast(msg, ms = 2800){
 function syncBottomClearance(){
   const hasReply = $("replyPreview")?.classList.contains("show");
   const hasRec = $("recordingBar")?.classList.contains("show");
-  const extra = (hasReply ? 52 : 0) + (hasRec ? 12 : 0);
-  messages.style.paddingBottom = `${108 + extra}px`;
+  const extra = (hasReply ? 54 : 0) + (hasRec ? 14 : 0);
+  messages.style.paddingBottom = `${126 + extra}px`;
 }
 
 function syncActionButtonMode(){
@@ -1440,7 +1492,7 @@ function scrollToBottom(instant = true){
   run();
   requestAnimationFrame(() => {
     run();
-    setTimeout(run, 80);
+    setTimeout(run, 120);
   });
 }
 
@@ -1462,7 +1514,7 @@ function updatePinnedBanner(docsData){
   const banner = $("pinnedBanner");
   const snippet = $("pinnedBannerText");
   if(!banner || !snippet) return;
-  const pinnedList = docsData.filter(item => item.pinned);
+  const pinnedList = docsData.filter(item => item.pinned && !isSystemCallMessage(item));
   latestPinnedMessage = pinnedList.length ? pinnedList[pinnedList.length - 1] : null;
   if(!latestPinnedMessage){
     banner.classList.remove("show");
@@ -1629,6 +1681,7 @@ function closeMessageMenu(){
 }
 
 function startReply(data){
+  if(isSystemCallMessage(data)) return;
   editingMessageId = null;
   syncActionButtonMode();
   replyTarget = {
@@ -1659,11 +1712,11 @@ $("replyPreviewClose")?.addEventListener("click", cancelReply);
 const reactionList = ["❤️", "👍", "🔥", "😂", "😮"];
 
 async function toggleReaction(messageId, emoji){
-  if(!currentUser || !chatID || !messageId || !emoji) return;
+  if(!currentUser || !chatID || !messageId || !emoji || messageId.startsWith("call_")) return;
   try{
     const messageRef = doc(db, "chats", chatID, "messages", messageId);
     const snap = await getDoc(messageRef);
-    if(!snap.exists()) return;
+    if(!snap.exists() || snap.data()?.isSystemCall === true) return;
     const data = snap.data();
     const reactions = Array.isArray(data.reactions) ? data.reactions : [];
     const mine = reactions.some(r => r && r.userId === currentUser.uid && r.emoji === emoji);
@@ -1682,6 +1735,7 @@ async function toggleReaction(messageId, emoji){
 }
 
 function renderReactions(box, data){
+  if(isSystemCallMessage(data)) return;
   if(!Array.isArray(data.reactions) || !data.reactions.length) return;
   const counts = {};
   data.reactions.forEach(reaction => {
@@ -1728,7 +1782,30 @@ $("imageLightbox")?.addEventListener("click", () => {
   if($("lightboxImg")) $("lightboxImg").src = "";
 });
 
+function renderSystemCallMessage(data){
+  const row = document.createElement("div");
+  row.className = "system-call-msg";
+  row.dataset.messageId = data.id;
+
+  const label = document.createElement("span");
+  label.textContent = data.text || "مكالمة";
+  row.appendChild(label);
+
+  const timeStr = formatTime(data.createdAt);
+  if(timeStr){
+    const tm = document.createElement("span");
+    tm.className = "system-call-time";
+    tm.textContent = timeStr;
+    row.appendChild(tm);
+  }
+  return row;
+}
+
 function renderMessage(data){
+  if(isSystemCallMessage(data)){
+    return renderSystemCallMessage(data);
+  }
+
   const isMine = data.senderId === currentUser.uid;
   const box = document.createElement("div");
   let className = "message " + (isMine ? "mine" : "other");
@@ -1774,11 +1851,9 @@ function renderMessage(data){
     img.className = "message-image";
     img.src = data.url;
     img.alt = "صورة";
-    img.loading = "lazy";
+    img.loading = "eager";
     img.onload = () => {
-      if(messages.scrollHeight - messages.scrollTop - messages.clientHeight < 260){
-        scrollToBottom(true);
-      }
+      scrollToBottom(true);
     };
     img.onclick = e => {
       e.stopPropagation();
@@ -1793,6 +1868,9 @@ function renderMessage(data){
     video.src = data.url;
     video.controls = true;
     video.playsInline = true;
+    video.onloadedmetadata = () => {
+      scrollToBottom(true);
+    };
     box.appendChild(video);
   }
 
@@ -1896,6 +1974,7 @@ function renderMessage(data){
 }
 
 function showMessageMenu(data){
+  if(isSystemCallMessage(data)) return;
   closeMessageMenu();
   const menu = document.createElement("div");
   menu.className = "message-menu";
@@ -1986,6 +2065,8 @@ function showMessageMenu(data){
 }
 
 function addMessageActions(messageElement, data){
+  if(isSystemCallMessage(data)) return;
+
   let pressTimer = null;
   let longPress = false;
   let swipeStartX = null;
@@ -2045,13 +2126,13 @@ function addMessageActions(messageElement, data){
 }
 
 function renderMessages(snapshot){
-  const hadNoMessages = !messages.querySelector(".message");
-  const nearBottom = hadNoMessages || (messages.scrollHeight - messages.scrollTop - messages.clientHeight < 220);
-  messages.querySelectorAll(".message, .date-divider").forEach(el => el.remove());
+  const hadNoMessages = !messages.querySelector(".message, .system-call-msg");
+  const nearBottom = hadNoMessages || (messages.scrollHeight - messages.scrollTop - messages.clientHeight < 260);
+  messages.querySelectorAll(".message, .system-call-msg, .date-divider").forEach(el => el.remove());
 
   const docs = snapshot.docs
     .map(docSnap => ({ ...docSnap.data(), id: docSnap.id }))
-    .filter(data => !(Array.isArray(data.deletedFor) && data.deletedFor.includes(currentUser.uid)));
+    .filter(data => isSystemCallMessage(data) || !(Array.isArray(data.deletedFor) && data.deletedFor.includes(currentUser.uid)));
 
   updatePinnedBanner(docs);
 
@@ -2070,10 +2151,10 @@ function renderMessages(snapshot){
   let lastDateKey = "";
 
   docs.forEach(data => {
-    if(data.senderId === currentUser.uid && !data.createdAt){
+    if(!isSystemCallMessage(data) && data.senderId === currentUser.uid && !data.createdAt){
       hasNewMine = true;
     }
-    if(data.senderId !== currentUser.uid && data.read === false){
+    if(!isSystemCallMessage(data) && data.senderId !== currentUser.uid && data.read === false){
       updateDoc(doc(db, "chats", chatID, "messages", data.id), { read: true }).catch(() => {});
     }
     if(data.createdAt?.toDate){
@@ -2263,13 +2344,14 @@ cameraInput.addEventListener("change", event => {
 
 async function clearMyChat(){
   if(!currentUser || !chatID) return;
-  const confirmed = confirm("هل تريد حذف الرسائل من جهازك؟");
+  const confirmed = confirm("هل تريد حذف رسائلك من جهازك؟");
   if(!confirmed) return;
   try{
     const snap = await getDocs(collection(db, "chats", chatID, "messages"));
     const tasks = [];
     snap.docs.forEach(messageDoc => {
-      const data = messageDoc.data();
+      const data = { ...messageDoc.data(), id: messageDoc.id };
+      if(isSystemCallMessage(data)) return;
       if(Array.isArray(data.deletedFor) && data.deletedFor.includes(currentUser.uid)) return;
       if(data.senderId === currentUser.uid){
         tasks.push(deleteDoc(messageDoc.ref));
@@ -2357,7 +2439,7 @@ if(moreButton && topMoreMenu){
 }
 
 /* =========================
-   WebRTC Calls
+   WebRTC Calls (WhatsApp Style + System Call Record)
 ========================= */
 let pc = null;
 let localStream = null;
@@ -2419,6 +2501,7 @@ function hideCallScreen(){
 }
 
 function showVideoStage(){
+  $("normalCallContent").style.display = "none";
   $("videoStage")?.classList.add("show");
 }
 
@@ -2566,20 +2649,20 @@ async function saveCallMessage(status, duration){
   if(!callId || !currentUser || !chatID || !callData) return;
   const id = "call_" + callId;
   const kind = (callData.callType === "video" || callData.videoAccepted === true) ? "فيديو" : "صوتية";
+  const statusLabel = status === "rejected" ? "مرفوضة" : (status === "missed" ? "فائتة" : (status === "cancelled" ? "ملغاة" : "منتهية"));
   const summary = status === "connected"
     ? `📞 مكالمة ${kind} • ${formatSeconds(duration)}`
-    : `📞 مكالمة ${kind} • ${status}`;
+    : `📞 مكالمة ${kind} • ${statusLabel}`;
   try{
     await setDoc(doc(db, "chats", chatID, "messages", id), {
-      type: "text",
+      type: "system_call",
+      isSystemCall: true,
       text: summary,
-      senderId: currentUser.uid,
-      receiverId: friendUser?.uid || "",
+      participants: [currentUser.uid, friendUser?.uid].filter(Boolean),
       duration,
       callStatus: status,
-      read: false,
-      createdAt: serverTimestamp(),
-      deletedFor: []
+      read: true,
+      createdAt: serverTimestamp()
     }, { merge: true });
     await updateChatSummary(summary);
   }catch(error){
@@ -2630,6 +2713,8 @@ async function finishCall(status = "ended", remote = false){
     lastHandledVideoRequestVersion = 0;
     remoteMuted = false;
     connected = false;
+    $("muteCall")?.classList.remove("active-toggle");
+    $("muteCallNormal")?.classList.remove("active-toggle");
     hideCallScreen();
     $("incomingCall").style.display = "none";
     $("videoRequestBox").style.display = "none";
@@ -2921,7 +3006,7 @@ function renderIncoming(id, data){
   connected = false;
   lastHandledVideoRequestVersion = 0;
   $("incomingName").textContent = data.callerName || "مستخدم Mecd";
-  $("incomingType").textContent = data.callType === "video" ? "مكالمة فيديو" : "مكالمة صوتية";
+  $("incomingType").textContent = data.callType === "video" ? "مكالمة فيديو واردة" : "مكالمة صوتية واردة";
   setUserAvatar($("incomingAvatar"), { photo: data.callerPhoto || "" });
   $("incomingCall").style.display = "flex";
 }
@@ -2960,34 +3045,37 @@ function listenIncoming(){
   });
 }
 
+function toggleMuteTracks(){
+  const tracks = localStream?.getAudioTracks() || [];
+  if(!tracks.length) return;
+  const enabled = !tracks[0].enabled;
+  tracks.forEach(track => { track.enabled = enabled; });
+  const isMuted = !enabled;
+  if($("muteCall")){
+    $("muteCall").textContent = isMuted ? "🔇" : "🎤";
+    $("muteCall").classList.toggle("active-toggle", isMuted);
+  }
+  if($("muteCallNormal")){
+    $("muteCallNormal").textContent = isMuted ? "🔇" : "🎤";
+    $("muteCallNormal").classList.toggle("active-toggle", isMuted);
+  }
+}
+
 $("callButton")?.addEventListener("click", () => createInitialCall("audio"));
 $("videoButton")?.addEventListener("click", () => createInitialCall("video"));
 $("switchVideo")?.addEventListener("click", startVideoUpgrade);
+$("upgradeToVideoNormal")?.addEventListener("click", startVideoUpgrade);
 $("acceptVideoRequest")?.addEventListener("click", acceptVideoRequest);
 $("rejectVideoRequest")?.addEventListener("click", rejectVideoRequest);
 $("acceptIncoming")?.addEventListener("click", acceptIncoming);
 $("rejectIncoming")?.addEventListener("click", rejectIncoming);
 $("endCall")?.addEventListener("click", () => finishCall(connected ? "ended" : "cancelled"));
 $("endCallNormal")?.addEventListener("click", () => finishCall(connected ? "ended" : "cancelled"));
-
-$("muteCall")?.addEventListener("click", () => {
-  const tracks = localStream?.getAudioTracks() || [];
-  if(!tracks.length) return;
-  const enabled = !tracks[0].enabled;
-  tracks.forEach(track => { track.enabled = enabled; });
-  $("muteCall").textContent = enabled ? "🎤" : "🔇";
-});
-
-$("muteCallNormal")?.addEventListener("click", () => {
-  const tracks = localStream?.getAudioTracks() || [];
-  if(!tracks.length) return;
-  const enabled = !tracks[0].enabled;
-  tracks.forEach(track => { track.enabled = enabled; });
-  $("muteCallNormal").textContent = enabled ? "🎤" : "🔇";
-});
+$("muteCall")?.addEventListener("click", toggleMuteTracks);
+$("muteCallNormal")?.addEventListener("click", toggleMuteTracks);
 
 /* =========================
-   Voice Recording (WhatsApp Press & Release + Swipe to Cancel + Toggle Fallback)
+   Voice Recording (Hold to Record, Release to Send)
 ========================= */
 const recBar = $("recordingBar");
 const rTime = $("recordTime");
@@ -2999,10 +3087,7 @@ let vChunks = [];
 let vCancelled = false;
 let vTimer = null;
 let vStart = 0;
-let vPressStartAt = 0;
-let vStartX = 0;
-let vHoldMode = false;
-let vIgnoreNextClick = false;
+let vHolding = false;
 
 function resetVoice(){
   recBar.classList.remove("show");
@@ -3013,7 +3098,7 @@ function resetVoice(){
   clearInterval(vTimer);
   vTimer = null;
   vRec = null;
-  vHoldMode = false;
+  vHolding = false;
   syncActionButtonMode();
   syncBottomClearance();
 }
@@ -3024,6 +3109,13 @@ async function startVoice(){
     vStream = await navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
     });
+
+    if(!vHolding){
+      vStream.getTracks().forEach(track => track.stop());
+      vStream = null;
+      return;
+    }
+
     vChunks = [];
     vCancelled = false;
     const candidates = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"];
@@ -3047,7 +3139,7 @@ async function startVoice(){
       if(wasCancelled) return;
 
       const blob = new Blob(chunksCopy, { type: recordedMime });
-      if(blob.size < 800){
+      if(blob.size < 600){
         showToast("التسجيل قصير جداً");
         return;
       }
@@ -3080,7 +3172,7 @@ async function startVoice(){
       }
     };
 
-    vRec.start(250);
+    vRec.start(200);
     messageInput.style.display = "none";
     attachButton.style.display = "none";
     recBar.classList.add("show");
@@ -3090,7 +3182,7 @@ async function startVoice(){
     vTimer = setInterval(() => {
       const seconds = Math.floor((Date.now() - vStart) / 1000);
       rTime.textContent = formatSeconds(seconds);
-    }, 500);
+    }, 400);
   }catch(error){
     console.error(error);
     showToast("الرجاء السماح بالوصول للميكروفون");
@@ -3101,14 +3193,21 @@ async function startVoice(){
 }
 
 function stopAndSendVoice(){
+  vHolding = false;
   if(vRec && vRec.state === "recording"){
     vCancelled = false;
     vRec.stop();
+  }else{
+    resetVoice();
   }
 }
 
 function cancelVoice(){
-  if(!vRec) return;
+  vHolding = false;
+  if(!vRec){
+    resetVoice();
+    return;
+  }
   vCancelled = true;
   if(vRec.state !== "inactive"){
     vRec.stop();
@@ -3118,60 +3217,29 @@ function cancelVoice(){
 }
 
 actionButton.addEventListener("pointerdown", event => {
-  if(actionButton.dataset.mode === "send") return;
-  event.preventDefault();
-  if(vRec && vRec.state === "recording"){
-    return;
-  }
-  vPressStartAt = Date.now();
-  vStartX = event.clientX;
-  vHoldMode = true;
-  vIgnoreNextClick = false;
-  startVoice();
-});
-
-window.addEventListener("pointermove", event => {
-  if(!vHoldMode || !vRec || vRec.state !== "recording") return;
-  if(Math.abs(event.clientX - vStartX) > 90){
-    vHoldMode = false;
-    vIgnoreNextClick = true;
-    cancelVoice();
-    showToast("تم إلغاء التسجيل");
-  }
-});
-
-window.addEventListener("pointerup", () => {
-  if(!vHoldMode) return;
-  vHoldMode = false;
-  const heldMs = Date.now() - vPressStartAt;
-  if(vRec && vRec.state === "recording" && heldMs >= 250){
-    vIgnoreNextClick = true;
-    stopAndSendVoice();
-  }
-});
-
-window.addEventListener("pointercancel", () => {
-  if(!vHoldMode) return;
-  vHoldMode = false;
-  if(vRec && vRec.state === "recording"){
-    vIgnoreNextClick = true;
-    stopAndSendVoice();
-  }
-});
-
-actionButton.addEventListener("click", event => {
-  if(vIgnoreNextClick){
-    event.preventDefault();
-    vIgnoreNextClick = false;
-    return;
-  }
   if(actionButton.dataset.mode === "send"){
+    event.preventDefault();
     sendMessage();
     return;
   }
-  if(vRec && vRec.state === "recording" && !vHoldMode){
-    stopAndSendVoice();
-  }
+  event.preventDefault();
+  if(vHolding) return;
+  vHolding = true;
+  startVoice();
+});
+
+const releaseVoiceHold = () => {
+  if(!vHolding) return;
+  stopAndSendVoice();
+};
+
+window.addEventListener("pointerup", releaseVoiceHold);
+window.addEventListener("pointercancel", releaseVoiceHold);
+
+rCancel?.addEventListener("pointerdown", event => {
+  event.preventDefault();
+  event.stopPropagation();
+  cancelVoice();
 });
 
 rCancel?.addEventListener("click", event => {
@@ -3226,6 +3294,9 @@ document.addEventListener("visibilitychange", () => {
 });
 
 window.addEventListener("pagehide", () => {
+  if(vHolding){
+    stopAndSendVoice();
+  }
   if(callId && !ending){
     finishCall(connected ? "ended" : "cancelled").catch(() => {});
   }
