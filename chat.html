@@ -220,7 +220,7 @@ display:block;
 .messages{
 flex:1;
 overflow-y:auto;
-padding:14px 12px 126px;
+padding:14px 12px 132px;
 display:flex;
 flex-direction:column;
 gap:6px;
@@ -277,8 +277,8 @@ border:1px solid rgba(255,255,255,.06);
 
 .message{
 position:relative;
-max-width:80%;
-padding:8px 11px 8px;
+max-width:82%;
+padding:8px 12px 8px;
 border-radius:12px;
 font-size:15px;
 line-height:1.45;
@@ -292,25 +292,33 @@ box-shadow:0 1px 1px rgba(0,0,0,.22);
 }
 
 .message.has-reactions{
-margin-bottom:20px;
+margin-bottom:24px;
 }
 
 .message-text{
 display:inline;
 }
 
+.media-caption{
+margin-top:6px;
+font-size:14px;
+color:#e9edef;
+padding:0 4px;
+}
+
+/* في RTL: flex-end = اليمين، flex-start = اليسار */
 .message.mine{
-align-self:flex-start;
+align-self:flex-end;
 background:#005c4b;
 color:#e9edef;
-border-top-left-radius:2px;
+border-top-right-radius:2px;
 }
 
 .message.other{
-align-self:flex-end;
+align-self:flex-start;
 background:#202c33;
 color:#e9edef;
-border-top-right-radius:2px;
+border-top-left-radius:2px;
 }
 
 .message.search-hit{
@@ -323,7 +331,6 @@ align-items:center;
 justify-content:flex-end;
 gap:4px;
 margin-top:5px;
-clear:both;
 }
 
 .time{
@@ -344,6 +351,18 @@ font-weight:bold;
 
 .message.other .read-mark{
 display:none;
+}
+
+.retry-btn{
+margin-top:6px;
+border:none;
+border-radius:8px;
+background:#ea0038;
+color:#fff;
+font-size:11px;
+padding:4px 8px;
+cursor:pointer;
+font-family:inherit;
 }
 
 .input-area{
@@ -556,7 +575,7 @@ font-size:24px;
 position:absolute;
 top:58px;
 left:10px;
-min-width:180px;
+min-width:190px;
 background:#233138;
 border:1px solid rgba(255,255,255,.08);
 border-radius:12px;
@@ -607,7 +626,7 @@ background:rgba(255,255,255,.05);
 
 .attach-menu{
 position:fixed;
-bottom:68px;
+bottom:70px;
 right:max(14px,calc(50% - 315px));
 display:none;
 flex-direction:column;
@@ -643,7 +662,7 @@ background:rgba(255,255,255,.1);
 
 .message-image{
 display:block;
-max-width:min(270px,100%);
+max-width:min(260px,100%);
 max-height:360px;
 width:auto;
 height:auto;
@@ -655,7 +674,7 @@ cursor:pointer;
 
 .message-video{
 display:block;
-max-width:min(320px,100%);
+max-width:min(310px,100%);
 max-height:420px;
 width:auto;
 height:auto;
@@ -694,7 +713,7 @@ margin-right:5px;
 
 .reactions{
 position:absolute;
-bottom:-14px;
+bottom:-16px;
 left:10px;
 display:flex;
 gap:4px;
@@ -725,7 +744,7 @@ margin-top:4px;
 
 .reply-preview{
 position:fixed;
-bottom:66px;
+bottom:68px;
 left:50%;
 transform:translateX(-50%);
 width:min(630px,calc(100% - 20px));
@@ -775,22 +794,35 @@ overflow:visible;
 width:100%;
 display:flex;
 align-items:center;
-gap:10px;
+gap:8px;
 }
 
 .voice-play{
-width:40px;
-height:40px;
-flex:0 0 40px;
+width:38px;
+height:38px;
+flex:0 0 38px;
 border:0;
 border-radius:50%;
 background:#00a884;
 color:#0b141a;
-font-size:15px;
+font-size:14px;
 display:flex;
 align-items:center;
 justify-content:center;
 cursor:pointer;
+}
+
+.voice-speed{
+border:none;
+border-radius:10px;
+background:rgba(255,255,255,.12);
+color:#e9edef;
+font-size:11px;
+font-weight:bold;
+padding:4px 6px;
+cursor:pointer;
+direction:ltr;
+flex-shrink:0;
 }
 
 .voice-body{
@@ -801,7 +833,7 @@ min-width:0;
 .voice-row{
 display:flex;
 align-items:center;
-gap:8px;
+gap:6px;
 width:100%;
 }
 
@@ -815,7 +847,7 @@ cursor:pointer;
 }
 
 .voice-duration{
-min-width:38px;
+min-width:36px;
 font-size:11px;
 color:rgba(233,237,239,.75);
 direction:ltr;
@@ -895,6 +927,83 @@ border-radius:12px;
 object-fit:contain;
 }
 
+/* نافذة معاينة الصورة/الفيديو مع تعليق نصي */
+.caption-modal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.9);
+z-index:1300;
+display:none;
+flex-direction:column;
+align-items:center;
+justify-content:space-between;
+padding:20px 16px;
+}
+
+.caption-modal.show{
+display:flex;
+}
+
+.caption-preview-area{
+flex:1;
+width:100%;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+
+.caption-preview-area img,
+.caption-preview-area video{
+max-width:100%;
+max-height:70vh;
+border-radius:12px;
+object-fit:contain;
+}
+
+.caption-controls{
+width:min(600px,100%);
+display:flex;
+gap:8px;
+align-items:center;
+margin-top:12px;
+}
+
+.caption-controls input{
+flex:1;
+padding:12px 14px;
+border-radius:24px;
+border:1px solid rgba(255,255,255,.15);
+background:#202c33;
+color:#e9edef;
+font-family:inherit;
+font-size:14px;
+outline:none;
+}
+
+.caption-controls button{
+border:none;
+border-radius:50%;
+width:46px;
+height:46px;
+cursor:pointer;
+font-size:18px;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-shrink:0;
+}
+
+#cancelCaptionBtn{
+background:#202c33;
+color:#e9edef;
+}
+
+#sendCaptionBtn{
+background:#00a884;
+color:#0b141a;
+}
+
 .toast{
 position:fixed;
 top:76px;
@@ -902,7 +1011,7 @@ left:50%;
 transform:translateX(-50%);
 background:#233138;
 color:#e9edef;
-border:1px solid rgba(255,255,255,.1);
+border:1px solid rgba(255,255,255,.12);
 padding:10px 18px;
 border-radius:14px;
 font-size:13px;
@@ -919,7 +1028,6 @@ text-align:center;
 opacity:1;
 }
 
-/* === تصميم الاتصالات بأسلوب واتساب === */
 .incoming-call{
 position:fixed;
 top:14px;
@@ -1075,23 +1183,23 @@ font-variant-numeric:tabular-nums;
 .call-controls,
 .video-stage-controls{
 display:flex;
-gap:16px;
+gap:14px;
 background:rgba(24,34,41,.92);
 backdrop-filter:blur(12px);
-padding:12px 18px;
+padding:12px 16px;
 border-radius:36px;
 border:1px solid rgba(255,255,255,.08);
 }
 
 .call-controls button,
 .video-stage-controls button{
-width:54px;
-height:54px;
+width:52px;
+height:52px;
 border:0;
 border-radius:50%;
 background:rgba(255,255,255,.09);
 color:#fff;
-font-size:20px;
+font-size:19px;
 cursor:pointer;
 }
 
@@ -1219,6 +1327,7 @@ color:#e9edef;
 </div>
 
 <div id="topMoreMenu" class="top-more-menu" hidden>
+<button id="toggleSoundButton" type="button">🔔 إيقاف صوت الإشعار</button>
 <button id="clearChatButton" type="button">مسح المحادثة</button>
 <button id="searchChatButton" type="button">بحث</button>
 </div>
@@ -1258,7 +1367,7 @@ color:#e9edef;
 <button id="replyPreviewClose" class="reply-preview-close" type="button">×</button>
 </div>
 
-<div class="input-area">
+<div id="inputArea" class="input-area">
 <div class="input-pill">
 <button id="attachButton" type="button" title="إرفاق">＋</button>
 <textarea id="messageInput" rows="1" placeholder="رسالة" autocomplete="off" maxlength="2000"></textarea>
@@ -1266,7 +1375,7 @@ color:#e9edef;
 <div class="recording-left">
 <span class="rec-dot"></span>
 <span id="recordTime">00:00</span>
-<span class="slide-hint">جارٍ التسجيل... ارفع إصبعك للإرسال</span>
+<span id="slideHint" class="slide-hint">اسحب للإلغاء</span>
 </div>
 <button id="cancelRecord" type="button">إلغاء</button>
 </div>
@@ -1274,6 +1383,15 @@ color:#e9edef;
 <button id="actionButton" type="button" data-mode="voice" title="اضغط باستمرار للتسجيل">🎤</button>
 </div>
 </main>
+
+<div id="captionModal" class="caption-modal">
+<div id="captionPreviewArea" class="caption-preview-area"></div>
+<div class="caption-controls">
+<button id="cancelCaptionBtn" type="button" title="إلغاء">✕</button>
+<input id="captionInput" type="text" placeholder="أضف تعليقاً (اختياري)..." maxlength="500">
+<button id="sendCaptionBtn" type="button" title="إرسال">➤</button>
+</div>
+</div>
 
 <div id="imageLightbox" class="image-lightbox">
 <img id="lightboxImg" src="" alt="معاينة الصورة">
@@ -1299,7 +1417,8 @@ color:#e9edef;
 <video id="localVideo" autoplay muted playsinline></video>
 <div class="video-stage-controls">
 <button id="muteCall" type="button" title="كتم الصوت">🎤</button>
-<button id="switchVideo" type="button" title="تحويل إلى فيديو">📹</button>
+<button id="flipCamera" type="button" title="تبديل الكاميرا">🔄</button>
+<button id="speakerCallVideo" type="button" title="مكبر الصوت">🔊</button>
 <button id="endCall" type="button" title="إنهاء المكالمة">✕</button>
 </div>
 </div>
@@ -1314,6 +1433,7 @@ color:#e9edef;
 </div>
 <div class="call-controls">
 <button id="muteCallNormal" type="button" title="كتم الصوت">🎤</button>
+<button id="speakerCallNormal" type="button" title="مكبر الصوت">🔊</button>
 <button id="upgradeToVideoNormal" type="button" title="فيديو">📹</button>
 <button id="endCallNormal" type="button" class="end" title="إنهاء المكالمة">✕</button>
 </div>
@@ -1356,11 +1476,15 @@ const SUPABASE_URL = "https://aqukohedqmtjuspjbkmn.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_jODiQ8WSON3ouLqvLlQcZA_2Q6GwF_l";
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
+const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
+const ALLOWED_MEDIA_TYPES = ["image/", "video/", "audio/"];
+
 const $ = id => document.getElementById(id);
 const loading = $("loading");
 const app = $("app");
 const messages = $("messages");
 const messageInput = $("messageInput");
+const inputArea = $("inputArea");
 const actionButton = $("actionButton");
 const attachButton = $("attachButton");
 const attachMenu = $("attachMenu");
@@ -1384,6 +1508,7 @@ let statusRefreshInterval = null;
 let latestFriendSnapshotData = null;
 let typingTimeout = null;
 let isCurrentlyTyping = false;
+let isCurrentlyRecording = false;
 let editingMessageId = null;
 let replyTarget = null;
 let activeAudio = null;
@@ -1392,14 +1517,52 @@ let searchMatches = [];
 let searchIndex = -1;
 let toastTimer = null;
 let latestPinnedMessage = null;
+let pendingMediaFile = null;
+let pendingMediaType = null;
+let pendingMediaPreviewUrl = null;
+let soundEnabled = localStorage.getItem("mecd_sound") !== "off";
+let seenMessageIds = new Set();
+let initialSnapshotLoaded = false;
+
+function playNotifySound(){
+  if(!soundEnabled) return;
+  try{
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(660, ctx.currentTime);
+    gain.gain.setValueAtTime(0.06, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.17);
+  }catch{}
+}
+
+function updateSoundButtonLabel(){
+  const btn = $("toggleSoundButton");
+  if(!btn) return;
+  btn.textContent = soundEnabled ? "🔔 إيقاف صوت الإشعار" : "🔕 تشغيل صوت الإشعار";
+}
+updateSoundButtonLabel();
+
+$("toggleSoundButton")?.addEventListener("click", () => {
+  soundEnabled = !soundEnabled;
+  localStorage.setItem("mecd_sound", soundEnabled ? "on" : "off");
+  updateSoundButtonLabel();
+  $("topMoreMenu").hidden = true;
+  showToast(soundEnabled ? "تم تشغيل صوت الإشعار" : "تم كتم صوت الإشعار");
+});
 
 function isSystemCallMessage(data){
   return data?.isSystemCall === true ||
-    (typeof data?.id === "string" && data.id.startsWith("call_")) ||
+    data?.type === "system_call" ||
     Boolean(data?.callStatus);
 }
 
-function showToast(msg, ms = 2800){
+function showToast(msg, ms = 3200){
   const el = $("toast");
   if(!el) return;
   el.textContent = msg;
@@ -1409,10 +1572,18 @@ function showToast(msg, ms = 2800){
 }
 
 function syncBottomClearance(){
-  const hasReply = $("replyPreview")?.classList.contains("show");
-  const hasRec = $("recordingBar")?.classList.contains("show");
-  const extra = (hasReply ? 54 : 0) + (hasRec ? 14 : 0);
-  messages.style.paddingBottom = `${126 + extra}px`;
+  const areaHeight = inputArea?.offsetHeight || 66;
+  const replyEl = $("replyPreview");
+  const attachEl = $("attachMenu");
+  const hasReply = replyEl?.classList.contains("show");
+  if(replyEl){
+    replyEl.style.bottom = `${areaHeight + 4}px`;
+  }
+  if(attachEl){
+    attachEl.style.bottom = `${areaHeight + 6}px`;
+  }
+  const replyHeight = hasReply ? (replyEl?.offsetHeight || 44) + 10 : 0;
+  messages.style.paddingBottom = `${areaHeight + replyHeight + 24}px`;
 }
 
 function syncActionButtonMode(){
@@ -1504,8 +1675,8 @@ function setUploading(active, text = "جارٍ رفع الملف..."){
 
 function getMessagePreview(data){
   if(data.type === "text") return data.text || "رسالة";
-  if(data.type === "image") return "📷 صورة";
-  if(data.type === "video") return "🎥 فيديو";
+  if(data.type === "image") return data.caption ? `📷 ${data.caption}` : "📷 صورة";
+  if(data.type === "video") return data.caption ? `🎥 ${data.caption}` : "🎥 فيديو";
   if(data.type === "voice") return "🎤 رسالة صوتية";
   return "رسالة";
 }
@@ -1567,13 +1738,26 @@ async function setTypingState(typing){
   }
 }
 
+async function setRecordingState(recording){
+  if(!currentUser || !friendUser) return;
+  if(isCurrentlyRecording === recording) return;
+  isCurrentlyRecording = recording;
+  try{
+    await setDoc(doc(db, "users", currentUser.uid), {
+      recordingTo: recording ? friendUser.uid : null
+    }, { merge: true });
+  }catch(error){
+    console.error("Recording state error:", error);
+  }
+}
+
 async function updateMyPresence(online = true){
   if(!currentUser) return;
   try{
     await setDoc(doc(db, "users", currentUser.uid), {
       online,
       lastSeen: serverTimestamp(),
-      ...(online ? {} : { typingTo: null })
+      ...(online ? {} : { typingTo: null, recordingTo: null })
     }, { merge: true });
   }catch(error){
     console.error("Presence error:", error);
@@ -1612,8 +1796,12 @@ function renderFriendStatus(data){
     friendStatus.classList.remove("online", "typing");
     return;
   }
-  const isTypingToMe = data.typingTo === currentUser?.uid;
-  if(isTypingToMe){
+  if(data.recordingTo === currentUser?.uid){
+    friendStatus.textContent = "يُسجّل صوتاً الآن...";
+    friendStatus.classList.add("online", "typing");
+    return;
+  }
+  if(data.typingTo === currentUser?.uid){
     friendStatus.textContent = "يكتب الآن...";
     friendStatus.classList.add("online", "typing");
     return;
@@ -1716,7 +1904,7 @@ async function toggleReaction(messageId, emoji){
   try{
     const messageRef = doc(db, "chats", chatID, "messages", messageId);
     const snap = await getDoc(messageRef);
-    if(!snap.exists() || snap.data()?.isSystemCall === true) return;
+    if(!snap.exists() || isSystemCallMessage(snap.data())) return;
     const data = snap.data();
     const reactions = Array.isArray(data.reactions) ? data.reactions : [];
     const mine = reactions.some(r => r && r.userId === currentUser.uid && r.emoji === emoji);
@@ -1787,8 +1975,14 @@ function renderSystemCallMessage(data){
   row.className = "system-call-msg";
   row.dataset.messageId = data.id;
 
+  const rawText = String(data.text || "مكالمة")
+    .replace(/\bcancelled\b/gi, "ملغاة")
+    .replace(/\brejected\b/gi, "مرفوضة")
+    .replace(/\bmissed\b/gi, "فائتة")
+    .replace(/\bended\b/gi, "منتهية");
+
   const label = document.createElement("span");
-  label.textContent = data.text || "مكالمة";
+  label.textContent = rawText;
   row.appendChild(label);
 
   const timeStr = formatTime(data.createdAt);
@@ -1852,14 +2046,18 @@ function renderMessage(data){
     img.src = data.url;
     img.alt = "صورة";
     img.loading = "eager";
-    img.onload = () => {
-      scrollToBottom(true);
-    };
+    img.onload = () => scrollToBottom(true);
     img.onclick = e => {
       e.stopPropagation();
       openLightbox(data.url);
     };
     box.appendChild(img);
+    if(data.caption){
+      const cap = document.createElement("div");
+      cap.className = "media-caption";
+      cap.textContent = data.caption;
+      box.appendChild(cap);
+    }
   }
 
   if(data.type === "video" && data.url){
@@ -1868,10 +2066,14 @@ function renderMessage(data){
     video.src = data.url;
     video.controls = true;
     video.playsInline = true;
-    video.onloadedmetadata = () => {
-      scrollToBottom(true);
-    };
+    video.onloadedmetadata = () => scrollToBottom(true);
     box.appendChild(video);
+    if(data.caption){
+      const cap = document.createElement("div");
+      cap.className = "media-caption";
+      cap.textContent = data.caption;
+      box.appendChild(cap);
+    }
   }
 
   const voiceSrc = data.url || data.audio;
@@ -1882,6 +2084,10 @@ function renderMessage(data){
     play.type = "button";
     play.className = "voice-play";
     play.textContent = "▶";
+    const speedBtn = document.createElement("button");
+    speedBtn.type = "button";
+    speedBtn.className = "voice-speed";
+    speedBtn.textContent = "1x";
     const body = document.createElement("div");
     body.className = "voice-body";
     const row = document.createElement("div");
@@ -1898,6 +2104,17 @@ function renderMessage(data){
 
     const audio = new Audio(voiceSrc);
     audio.preload = "metadata";
+    const speeds = [1, 1.5, 2];
+    let speedIdx = 0;
+
+    speedBtn.onclick = e => {
+      e.stopPropagation();
+      speedIdx = (speedIdx + 1) % speeds.length;
+      const rate = speeds[speedIdx];
+      audio.playbackRate = rate;
+      speedBtn.textContent = `${rate}x`;
+    };
+
     audio.addEventListener("loadedmetadata", () => {
       duration.textContent = formatSeconds(audio.duration);
     });
@@ -1939,7 +2156,7 @@ function renderMessage(data){
     };
     row.append(progress, duration);
     body.appendChild(row);
-    player.append(play, body);
+    player.append(play, body, speedBtn);
     box.appendChild(player);
   }
 
@@ -2006,6 +2223,24 @@ function showMessageMenu(data){
     startReply(data);
   };
   menu.appendChild(reply);
+
+  if(data.text && (data.type === "text" || data.caption)){
+    const copy = document.createElement("button");
+    copy.type = "button";
+    copy.className = "action-btn";
+    copy.textContent = "📋 نسخ النص";
+    copy.onclick = async e => {
+      e.stopPropagation();
+      closeMessageMenu();
+      try{
+        await navigator.clipboard.writeText(data.type === "text" ? data.text : data.caption);
+        showToast("تم نسخ النص");
+      }catch{
+        showToast("تعذر نسخ النص");
+      }
+    };
+    menu.appendChild(copy);
+  }
 
   const pin = document.createElement("button");
   pin.type = "button";
@@ -2133,6 +2368,16 @@ function renderMessages(snapshot){
   const docs = snapshot.docs
     .map(docSnap => ({ ...docSnap.data(), id: docSnap.id }))
     .filter(data => isSystemCallMessage(data) || !(Array.isArray(data.deletedFor) && data.deletedFor.includes(currentUser.uid)));
+
+  if(initialSnapshotLoaded){
+    docs.forEach(data => {
+      if(!seenMessageIds.has(data.id) && !isSystemCallMessage(data) && data.senderId !== currentUser.uid){
+        playNotifySound();
+      }
+    });
+  }
+  docs.forEach(data => seenMessageIds.add(data.id));
+  initialSnapshotLoaded = true;
 
   updatePinnedBanner(docs);
 
@@ -2263,6 +2508,7 @@ backButton.addEventListener("click", () => {
 attachButton.addEventListener("click", e => {
   e.stopPropagation();
   closeMessageMenu();
+  syncBottomClearance();
   attachMenu.classList.toggle("show");
 });
 
@@ -2284,6 +2530,73 @@ cameraButton.addEventListener("click", () => {
   cameraInput.click();
 });
 
+function validateUploadFile(file){
+  if(!file) return "لم يتم اختيار ملف";
+  const isAllowed = ALLOWED_MEDIA_TYPES.some(prefix => (file.type || "").startsWith(prefix));
+  if(!isAllowed) return "نوع الملف غير مدعوم";
+  if(file.size > MAX_UPLOAD_BYTES) return "حجم الملف أكبر من 25 ميجابايت";
+  return "";
+}
+
+function describeUploadError(error){
+  const raw = error?.message || "";
+  if(/failed to fetch/i.test(raw)){
+    return "تعذر الوصول إلى خادم التخزين (تحقق من الشبكة وإضافات المتصفح وحالة Supabase)";
+  }
+  return raw || "تعذر رفع الملف";
+}
+
+function openCaptionModal(file, type){
+  const validationError = validateUploadFile(file);
+  if(validationError){
+    showToast(validationError);
+    return;
+  }
+  pendingMediaFile = file;
+  pendingMediaType = type;
+  if(pendingMediaPreviewUrl) URL.revokeObjectURL(pendingMediaPreviewUrl);
+  pendingMediaPreviewUrl = URL.createObjectURL(file);
+
+  const previewArea = $("captionPreviewArea");
+  previewArea.innerHTML = "";
+  if(type === "video"){
+    const vid = document.createElement("video");
+    vid.src = pendingMediaPreviewUrl;
+    vid.controls = true;
+    vid.playsInline = true;
+    previewArea.appendChild(vid);
+  }else{
+    const img = document.createElement("img");
+    img.src = pendingMediaPreviewUrl;
+    img.alt = "معاينة";
+    previewArea.appendChild(img);
+  }
+  $("captionInput").value = "";
+  $("captionModal").classList.add("show");
+  $("captionInput").focus();
+}
+
+function closeCaptionModal(){
+  $("captionModal").classList.remove("show");
+  $("captionPreviewArea").innerHTML = "";
+  if(pendingMediaPreviewUrl){
+    URL.revokeObjectURL(pendingMediaPreviewUrl);
+    pendingMediaPreviewUrl = null;
+  }
+  pendingMediaFile = null;
+  pendingMediaType = null;
+}
+
+$("cancelCaptionBtn")?.addEventListener("click", closeCaptionModal);
+$("sendCaptionBtn")?.addEventListener("click", async () => {
+  if(!pendingMediaFile) return;
+  const file = pendingMediaFile;
+  const type = pendingMediaType;
+  const caption = $("captionInput").value.trim();
+  closeCaptionModal();
+  await uploadMediaAndSend(file, type, caption);
+});
+
 async function uploadToSupabaseBucket(blobOrFile, folderPrefix, extension, forcedContentType = ""){
   const rawName = blobOrFile.name || `file.${extension}`;
   const safeName = String(rawName).replace(/[^a-zA-Z0-9._-]/g, "_");
@@ -2299,14 +2612,37 @@ async function uploadToSupabaseBucket(blobOrFile, folderPrefix, extension, force
   return publicURLData.publicUrl;
 }
 
-async function uploadMediaAndSend(file, type){
+function appendFailedUploadCard(label, retryFn){
+  const card = document.createElement("div");
+  card.className = "message mine";
+  const txt = document.createElement("div");
+  txt.textContent = label;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "retry-btn";
+  btn.textContent = "↻ إعادة المحاولة";
+  btn.onclick = () => {
+    card.remove();
+    retryFn();
+  };
+  card.append(txt, btn);
+  messages.appendChild(card);
+  scrollToBottom(true);
+}
+
+async function uploadMediaAndSend(file, type, caption = ""){
   if(!currentUser || !friendUser || !chatID || !file) return;
+  const validationError = validateUploadFile(file);
+  if(validationError){
+    showToast(validationError);
+    return;
+  }
   setUploading(true, type === "video" ? "جارٍ رفع الفيديو..." : "جارٍ رفع الصورة...");
   try{
     const ext = file.name?.split(".").pop() || (type === "video" ? "mp4" : "jpg");
     const mediaUrl = await uploadToSupabaseBucket(file, type, ext, file.type);
 
-    await addDoc(collection(db, "chats", chatID, "messages"), {
+    const payload = {
       url: mediaUrl,
       senderId: currentUser.uid,
       receiverId: friendUser.uid,
@@ -2314,13 +2650,16 @@ async function uploadMediaAndSend(file, type){
       read: false,
       deletedFor: [],
       createdAt: serverTimestamp()
-    });
+    };
+    if(caption) payload.caption = caption;
 
-    await updateChatSummary(type === "video" ? "🎥 فيديو" : "📷 صورة");
+    await addDoc(collection(db, "chats", chatID, "messages"), payload);
+    await updateChatSummary(type === "video" ? (caption ? `🎥 ${caption}` : "🎥 فيديو") : (caption ? `📷 ${caption}` : "📷 صورة"));
     scrollToBottom(true);
   }catch(error){
     console.error("Upload error:", error);
-    showToast("فشل رفع الملف: " + (error?.message || "تحقق من إعدادات Supabase"));
+    showToast("فشل رفع الملف: " + describeUploadError(error));
+    appendFailedUploadCard(type === "video" ? "فشل إرسال الفيديو" : "فشل إرسال الصورة", () => uploadMediaAndSend(file, type, caption));
   }finally{
     setUploading(false);
   }
@@ -2330,7 +2669,7 @@ galleryInput.addEventListener("change", event => {
   const file = event.target.files?.[0];
   if(!file) return;
   const type = file.type.startsWith("video") ? "video" : "image";
-  uploadMediaAndSend(file, type);
+  openCaptionModal(file, type);
   galleryInput.value = "";
 });
 
@@ -2338,7 +2677,7 @@ cameraInput.addEventListener("change", event => {
   const file = event.target.files?.[0];
   if(!file) return;
   const type = file.type.startsWith("video") ? "video" : "image";
-  uploadMediaAndSend(file, type);
+  openCaptionModal(file, type);
   cameraInput.value = "";
 });
 
@@ -2390,7 +2729,7 @@ function runChatSearch(){
   if(!term) return;
   const allMsgs = Array.from(document.querySelectorAll(".message"));
   searchMatches = allMsgs.filter(el => {
-    const textEl = el.querySelector(".message-text");
+    const textEl = el.querySelector(".message-text, .media-caption");
     return textEl ? textEl.textContent.toLowerCase().includes(term) : false;
   });
   if(searchMatches.length){
@@ -2439,7 +2778,7 @@ if(moreButton && topMoreMenu){
 }
 
 /* =========================
-   WebRTC Calls (WhatsApp Style + System Call Record)
+   WebRTC Calls
 ========================= */
 let pc = null;
 let localStream = null;
@@ -2461,6 +2800,8 @@ let lastUpgradeOffer = "";
 let lastUpgradeAnswer = "";
 let lastHandledVideoRequestVersion = 0;
 let remoteMuted = false;
+let currentFacingMode = "user";
+let speakerOn = true;
 
 const rtcConfig = {
   iceServers: [
@@ -2543,10 +2884,10 @@ async function ensureMedia(needVideo = false){
   if(!localStream){
     localStream = await navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-      video: needVideo ? { facingMode: "user" } : false
+      video: needVideo ? { facingMode: currentFacingMode } : false
     });
   }else if(needVideo && !localStream.getVideoTracks().length){
-    const cam = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
+    const cam = await navigator.mediaDevices.getUserMedia({ video: { facingMode: currentFacingMode } });
     const newVideoTrack = cam.getVideoTracks()[0];
     if(newVideoTrack){
       localStream.getVideoTracks().forEach(oldTrack => {
@@ -2563,6 +2904,43 @@ async function ensureMedia(needVideo = false){
     $("localVideo").srcObject = localStream;
     $("localVideo").style.display = "block";
   }
+}
+
+async function flipCameraTrack(){
+  if(!localStream || !pc) return;
+  try{
+    currentFacingMode = currentFacingMode === "user" ? "environment" : "user";
+    const cam = await navigator.mediaDevices.getUserMedia({ video: { facingMode: currentFacingMode } });
+    const newTrack = cam.getVideoTracks()[0];
+    if(!newTrack) return;
+    localStream.getVideoTracks().forEach(oldTrack => {
+      oldTrack.stop();
+      localStream.removeTrack(oldTrack);
+    });
+    localStream.addTrack(newTrack);
+    const sender = pc.getSenders().find(s => s.track && s.track.kind === "video");
+    if(sender){
+      await sender.replaceTrack(newTrack);
+    }
+    if($("localVideo")){
+      $("localVideo").srcObject = localStream;
+    }
+  }catch(error){
+    console.error("Flip camera error:", error);
+    showToast("تعذر تبديل الكاميرا");
+  }
+}
+
+function toggleSpeaker(){
+  const audio = $("remoteAudioCall");
+  if(!audio) return;
+  speakerOn = !speakerOn;
+  audio.volume = speakerOn ? 1 : 0.25;
+  [$("speakerCallNormal"), $("speakerCallVideo")].forEach(btn => {
+    if(!btn) return;
+    btn.classList.toggle("active-toggle", !speakerOn);
+    btn.textContent = speakerOn ? "🔊" : "🔈";
+  });
 }
 
 async function flushCandidates(){
@@ -2620,6 +2998,7 @@ function createPeer(){
       const audio = $("remoteAudioCall");
       audio.srcObject = stream;
       audio.muted = remoteMuted;
+      audio.volume = speakerOn ? 1 : 0.25;
       audio.play().catch(() => {});
     }
     if(event.track.kind === "video"){
@@ -2649,7 +3028,9 @@ async function saveCallMessage(status, duration){
   if(!callId || !currentUser || !chatID || !callData) return;
   const id = "call_" + callId;
   const kind = (callData.callType === "video" || callData.videoAccepted === true) ? "فيديو" : "صوتية";
-  const statusLabel = status === "rejected" ? "مرفوضة" : (status === "missed" ? "فائتة" : (status === "cancelled" ? "ملغاة" : "منتهية"));
+  const statusLabel = status === "rejected"
+    ? "مرفوضة"
+    : (status === "missed" ? "فائتة" : (status === "cancelled" ? "ملغاة" : "منتهية"));
   const summary = status === "connected"
     ? `📞 مكالمة ${kind} • ${formatSeconds(duration)}`
     : `📞 مكالمة ${kind} • ${statusLabel}`;
@@ -2713,8 +3094,22 @@ async function finishCall(status = "ended", remote = false){
     lastHandledVideoRequestVersion = 0;
     remoteMuted = false;
     connected = false;
-    $("muteCall")?.classList.remove("active-toggle");
-    $("muteCallNormal")?.classList.remove("active-toggle");
+    currentFacingMode = "user";
+    speakerOn = true;
+    ["muteCall", "muteCallNormal"].forEach(id => {
+      const el = $(id);
+      if(el){
+        el.textContent = "🎤";
+        el.classList.remove("active-toggle");
+      }
+    });
+    ["speakerCallNormal", "speakerCallVideo"].forEach(id => {
+      const el = $(id);
+      if(el){
+        el.textContent = "🔊";
+        el.classList.remove("active-toggle");
+      }
+    });
     hideCallScreen();
     $("incomingCall").style.display = "none";
     $("videoRequestBox").style.display = "none";
@@ -3009,6 +3404,9 @@ function renderIncoming(id, data){
   $("incomingType").textContent = data.callType === "video" ? "مكالمة فيديو واردة" : "مكالمة صوتية واردة";
   setUserAvatar($("incomingAvatar"), { photo: data.callerPhoto || "" });
   $("incomingCall").style.display = "flex";
+  if(navigator.vibrate){
+    navigator.vibrate([250, 120, 250]);
+  }
 }
 
 function listenIncoming(){
@@ -3063,7 +3461,9 @@ function toggleMuteTracks(){
 
 $("callButton")?.addEventListener("click", () => createInitialCall("audio"));
 $("videoButton")?.addEventListener("click", () => createInitialCall("video"));
-$("switchVideo")?.addEventListener("click", startVideoUpgrade);
+$("flipCamera")?.addEventListener("click", flipCameraTrack);
+$("speakerCallNormal")?.addEventListener("click", toggleSpeaker);
+$("speakerCallVideo")?.addEventListener("click", toggleSpeaker);
 $("upgradeToVideoNormal")?.addEventListener("click", startVideoUpgrade);
 $("acceptVideoRequest")?.addEventListener("click", acceptVideoRequest);
 $("rejectVideoRequest")?.addEventListener("click", rejectVideoRequest);
@@ -3075,11 +3475,12 @@ $("muteCall")?.addEventListener("click", toggleMuteTracks);
 $("muteCallNormal")?.addEventListener("click", toggleMuteTracks);
 
 /* =========================
-   Voice Recording (Hold to Record, Release to Send)
+   Voice Recording (Hold to Record + Slide to Cancel)
 ========================= */
 const recBar = $("recordingBar");
 const rTime = $("recordTime");
 const rCancel = $("cancelRecord");
+const slideHint = $("slideHint");
 
 let vRec = null;
 let vStream = null;
@@ -3088,19 +3489,52 @@ let vCancelled = false;
 let vTimer = null;
 let vStart = 0;
 let vHolding = false;
+let vStartX = 0;
 
 function resetVoice(){
   recBar.classList.remove("show");
   messageInput.style.display = "";
   attachButton.style.display = "";
   rTime.textContent = "00:00";
+  if(slideHint) slideHint.textContent = "اسحب للإلغاء";
   actionButton.classList.remove("recording");
   clearInterval(vTimer);
   vTimer = null;
   vRec = null;
   vHolding = false;
+  setRecordingState(false);
   syncActionButtonMode();
   syncBottomClearance();
+}
+
+async function uploadVoiceBlob(blob, recordedMime){
+  if(!currentUser || !friendUser || !chatID) return;
+  setUploading(true, "جارٍ إرسال التسجيل الصوتي...");
+  try{
+    const ext = recordedMime.includes("mp4") ? "m4a" : (recordedMime.includes("ogg") ? "ogg" : "webm");
+    const cleanMime = recordedMime.split(";")[0] || "audio/webm";
+    const audioUrl = await uploadToSupabaseBucket(blob, "voice", ext, cleanMime);
+
+    await addDoc(collection(db, "chats", chatID, "messages"), {
+      type: "voice",
+      url: audioUrl,
+      mimeType: cleanMime,
+      text: "🎤 تسجيل صوتي",
+      senderId: currentUser.uid,
+      receiverId: friendUser.uid,
+      read: false,
+      createdAt: serverTimestamp(),
+      deletedFor: []
+    });
+    await updateChatSummary("🎤 تسجيل صوتي");
+    scrollToBottom(true);
+  }catch(error){
+    console.error("Voice upload error:", error);
+    showToast("فشل إرسال التسجيل: " + describeUploadError(error));
+    appendFailedUploadCard("فشل إرسال التسجيل الصوتي", () => uploadVoiceBlob(blob, recordedMime));
+  }finally{
+    setUploading(false);
+  }
 }
 
 async function startVoice(){
@@ -3144,35 +3578,11 @@ async function startVoice(){
         return;
       }
 
-      if(!currentUser || !friendUser || !chatID) return;
-      setUploading(true, "جارٍ إرسال التسجيل الصوتي...");
-      try{
-        const ext = recordedMime.includes("mp4") ? "m4a" : (recordedMime.includes("ogg") ? "ogg" : "webm");
-        const cleanMime = recordedMime.split(";")[0] || "audio/webm";
-        const audioUrl = await uploadToSupabaseBucket(blob, "voice", ext, cleanMime);
-
-        await addDoc(collection(db, "chats", chatID, "messages"), {
-          type: "voice",
-          url: audioUrl,
-          mimeType: cleanMime,
-          text: "🎤 تسجيل صوتي",
-          senderId: currentUser.uid,
-          receiverId: friendUser.uid,
-          read: false,
-          createdAt: serverTimestamp(),
-          deletedFor: []
-        });
-        await updateChatSummary("🎤 تسجيل صوتي");
-        scrollToBottom(true);
-      }catch(error){
-        console.error("Voice upload error:", error);
-        showToast("تعذر إرسال التسجيل الصوتي");
-      }finally{
-        setUploading(false);
-      }
+      await uploadVoiceBlob(blob, recordedMime);
     };
 
     vRec.start(200);
+    setRecordingState(true);
     messageInput.style.display = "none";
     attachButton.style.display = "none";
     recBar.classList.add("show");
@@ -3225,7 +3635,19 @@ actionButton.addEventListener("pointerdown", event => {
   event.preventDefault();
   if(vHolding) return;
   vHolding = true;
+  vStartX = event.clientX;
   startVoice();
+});
+
+window.addEventListener("pointermove", event => {
+  if(!vHolding || !vRec) return;
+  const dist = Math.abs(event.clientX - vStartX);
+  if(dist > 85){
+    if(slideHint) slideHint.textContent = "تم الإلغاء";
+    cancelVoice();
+  }else if(dist > 30 && slideHint){
+    slideHint.textContent = "أفلت للإلغاء...";
+  }
 });
 
 const releaseVoiceHold = () => {
@@ -3289,6 +3711,7 @@ document.addEventListener("visibilitychange", () => {
     updateMyPresence(true);
   }else{
     setTypingState(false);
+    setRecordingState(false);
     updateMyPresence(false);
   }
 });
